@@ -1,14 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --green-dark: #123d32;
-    --green: #1d6650;
-    --green-light: #eaf2ed;
-    --gold: #d6b66d;
-    --cream: #f7f6ef;
-    --white: #ffffff;
-    --text: #25352f;
-    --muted: #718078;
+    --blue-primary: #0066B3;
+    --blue-dark: #073B75;
+    --blue-light: #EAF3FB;
+    --blue-hover: #005599;
+
+    --gold: #D6B66D;
+    --cream: #F5F8FC;
+    --white: #FFFFFF;
+    --text: #25364A;
+    --muted: #718096;
+    --shadow: 0 12px 30px rgba(0, 102, 179, 0.08);
 }
 
 * {
@@ -55,7 +58,7 @@ body {
     align-items: center;
     gap: 12px;
     text-decoration: none;
-    color: var(--green-dark);
+    color: var(--blue-dark);
 }
 
 .brand-icon {
@@ -63,7 +66,7 @@ body {
     height: 43px;
     display: grid;
     place-items: center;
-    background: var(--green-dark);
+    background: var(--blue-dark);
     color: var(--gold);
     border-radius: 12px;
     font-size: 25px;
@@ -98,7 +101,7 @@ body {
 }
 
 .nav-menu a:hover {
-    color: var(--green);
+    color: var(	--blue-primary);
 }
 
 .menu-toggle {
@@ -114,7 +117,7 @@ body {
 .hero {
     background:
         radial-gradient(circle at 85% 20%, rgba(214,182,109,0.18), transparent 25%),
-        linear-gradient(120deg, #123d32, #1d6650);
+        linear-gradient(120deg, #073b75, #0066B3);
     color: white;
     padding: 105px 0;
 }
@@ -170,7 +173,7 @@ body {
 
 .btn-primary {
     background: var(--gold);
-    color: var(--green-dark);
+    color: var(--blue-dark);
 }
 
 .btn-primary:hover {
@@ -185,7 +188,7 @@ body {
 
 .btn-outline:hover {
     background: white;
-    color: var(--green-dark);
+    color: var(--blue-dark);
 }
 
 .hero-card {
@@ -229,11 +232,11 @@ body {
 }
 
 .section-heading .eyebrow {
-    color: var(--green);
+    color: var(	--blue-primary);
 }
 
 .section-heading h2 {
-    color: var(--green-dark);
+    color: var(--blue-dark);
     font-size: clamp(25px, 3vw, 34px);
     margin-bottom: 12px;
 }
@@ -270,7 +273,7 @@ body {
 }
 
 .prayer-card strong {
-    color: var(--green-dark);
+    color: var(--blue-dark);
     font-size: 25px;
     margin-top: 8px;
 }
@@ -301,7 +304,7 @@ body {
 }
 
 .info-card h3 {
-    color: var(--green-dark);
+    color: var(--blue-dark);
     margin: 15px 0 8px;
     font-size: 18px;
 }
@@ -314,7 +317,7 @@ body {
 /* DONATION */
 
 .donation-banner {
-    background: var(--green-dark);
+    background: var(--blue-dark);
     color: white;
     padding: 42px;
     border-radius: 18px;
@@ -337,7 +340,7 @@ body {
 /* FOOTER */
 
 .site-footer {
-    background: #0d2e26;
+    background: #052b55;
     color: white;
     padding: 35px 0;
 }
