@@ -6,6 +6,10 @@ require_once __DIR__ . '/../../config/auth.php';
 
 requireRole(['admin', 'pengurus']);
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 $stmt = $pdo->query(
     "SELECT kegiatan.*, users.nama AS pembuat
      FROM kegiatan
@@ -14,6 +18,8 @@ $stmt = $pdo->query(
 );
 
 $kegiatan = $stmt->fetchAll();
+
+$pesan = $_GET['pesan'] ?? '';
 
 ?>
 
@@ -33,6 +39,12 @@ $kegiatan = $stmt->fetchAll();
         <?= htmlspecialchars($_SESSION['user']['nama']) ?>
     </p>
 
+    <?php if ($pesan === 'berhasil_edit'): ?>
+        <p style="color:green;">Kegiatan berhasil diperbarui.</p>
+    <?php elseif ($pesan === 'berhasil_hapus'): ?>
+        <p style="color:green;">Kegiatan berhasil dihapus.</p>
+    <?php endif; ?>
+
     <a href="tambah.php">+ Tambah Kegiatan</a>
 
     <hr>
@@ -48,6 +60,7 @@ $kegiatan = $stmt->fetchAll();
                 <th>Lokasi</th>
                 <th>Status</th>
                 <th>Pembuat</th>
+                <th>Aksi</th>
             </tr>
         </thead>
 
@@ -64,18 +77,55 @@ $kegiatan = $stmt->fetchAll();
                         <?= htmlspecialchars($item['judul']) ?>
                     </td>
 
-                    <td><?= htmlspecialchars($item['tanggal']) ?></td>
+                    <td>
+                        <?= htmlspecialchars($item['tanggal']) ?>
+                    </td>
 
-                    <td><?= htmlspecialchars($item['waktu'] ?? '-') ?></td>
+                    <td>
+                        <?= htmlspecialchars($item['waktu'] ?? '-') ?>
+                    </td>
 
                     <td>
                         <?= htmlspecialchars($item['lokasi'] ?? '-') ?>
                     </td>
 
-                    <td><?= htmlspecialchars($item['status']) ?></td>
+                    <td>
+                        <?= htmlspecialchars($item['status']) ?>
+                    </td>
 
                     <td>
                         <?= htmlspecialchars($item['pembuat'] ?? '-') ?>
+                    </td>
+
+                    <td>
+                        <a href="edit.php?id=<?= (int) $item['id'] ?>">
+                            Edit
+                        </a>
+
+                        |
+
+                        <form
+                            action="hapus.php"
+                            method="POST"
+                            style="display:inline;"
+                            onsubmit="return confirm('Apakah kamu yakin ingin menghapus kegiatan ini?');"
+                        >
+                            <input
+                                type="hidden"
+                                name="id"
+                                value="<?= (int) $item['id'] ?>"
+                            >
+
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>"
+                            >
+
+                            <button type="submit">
+                                Hapus
+                            </button>
+                        </form>
                     </td>
                 </tr>
 
@@ -84,7 +134,7 @@ $kegiatan = $stmt->fetchAll();
         <?php else: ?>
 
             <tr>
-                <td colspan="7">Belum ada kegiatan.</td>
+                <td colspan="8">Belum ada kegiatan.</td>
             </tr>
 
         <?php endif; ?>
