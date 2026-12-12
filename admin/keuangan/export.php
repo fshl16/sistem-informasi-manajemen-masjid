@@ -118,7 +118,7 @@ foreach ($transaksi as $index => $item) {
     ], ';');
 }
 
-// Ringkasan
+
 fputcsv($output, [], ';');
 fputcsv($output, ['RINGKASAN KEUANGAN'], ';');
 fputcsv($output, ['Total Pemasukan', $totalPemasukan], ';');

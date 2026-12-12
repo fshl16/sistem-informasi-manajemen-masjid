@@ -78,7 +78,7 @@ $pesan = $_GET['pesan'] ?? '';
                 </td>
 
                 <td>
-                    <?= htmlspecialchars($item['no_telepon'] ?? '-') ?>
+                    <?= htmlspecialchars($item['nomor_telepon'] ?? '-') ?>
                 </td>
 
                 <td>

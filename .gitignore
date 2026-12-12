@@ -1,0 +1,16 @@
+# Local/editor files
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Keep the uploads protection file, but do not commit uploaded user documents.
+# Uncomment the next two lines if uploads should remain local only:
+# assets/uploads/*
+# !assets/uploads/.htaccess

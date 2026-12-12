@@ -3,10 +3,10 @@
 
 require_once __DIR__ . '/../../config/auth.php';
 
-// Hapus seluruh data session
+
 $_SESSION = [];
 
-// Hapus cookie session
+
 if (ini_get('session.use_cookies')) {
     $params = session_get_cookie_params();
 

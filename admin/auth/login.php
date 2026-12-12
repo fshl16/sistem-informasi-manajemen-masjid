@@ -4,6 +4,10 @@
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../config/auth.php';
 
+if (empty($_SESSION['csrf_login'])) {
+    $_SESSION['csrf_login'] = bin2hex(random_bytes(32));
+}
+
 if (isset($_SESSION['user'])) {
     header('Location: ../dashboard.php');
     exit;
@@ -12,6 +16,13 @@ if (isset($_SESSION['user'])) {
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $token = $_POST['csrf_token'] ?? '';
+
+    if (!hash_equals($_SESSION['csrf_login'], $token)) {
+        http_response_code(400);
+        exit('Permintaan tidak valid. Muat ulang halaman login.');
+    }
 
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -28,6 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($user && password_verify($password, $user['password'])) {
 
         session_regenerate_id(true);
+        unset($_SESSION['csrf_login']);
 
         $_SESSION['user'] = [
             'id' => $user['id'],
@@ -51,36 +63,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin - SIMAS</title>
+    <title>Login Pengelola - SIMAS</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-<body>
+<body class="login-page">
+    <main class="login-card">
+        <span class="eyebrow">AREA PENGELOLA</span>
+        <h1>Login SIMAS</h1>
+        <p>Masuk menggunakan akun admin, bendahara, atau pengurus.</p>
 
-    <h2>Login SIMAS</h2>
-    <p>Sistem Informasi Manajemen Masjid</p>
+        <?php if ($error): ?>
+            <div class="login-error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></div>
+        <?php endif; ?>
 
-    <?php if ($error): ?>
-        <p style="color:red;">
-            <?= htmlspecialchars($error) ?>
-        </p>
-    <?php endif; ?>
+        <form method="POST" action="">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_login'], ENT_QUOTES, 'UTF-8'); ?>">
+            <label for="username">Username</label>
+            <input id="username" type="text" name="username" autocomplete="username" required autofocus>
 
-    <form method="POST">
-        <div>
-            <label>Username</label><br>
-            <input type="text" name="username" required>
-        </div>
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" autocomplete="current-password" required>
 
-        <br>
-
-        <div>
-            <label>Password</label><br>
-            <input type="password" name="password" required>
-        </div>
-
-        <br>
-
-        <button type="submit">Masuk</button>
-    </form>
-
+            <button type="submit" class="btn btn-primary">Masuk</button>
+        </form>
+        <a class="login-back" href="../../index.php">&larr; Kembali ke halaman utama</a>
+    </main>
 </body>
 </html>

@@ -23,16 +23,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($nama === '' || !in_array($jenis, ['pemasukan', 'pengeluaran'], true)) {
         $pesan = 'Nama dan jenis kategori wajib diisi.';
+    } elseif (strlen($nama) > 100) {
+        $pesan = 'Nama kategori maksimal 100 karakter.';
     } else {
-        $stmt = $pdo->prepare("
-            INSERT INTO kategori_infaq (nama_kategori, jenis, keterangan)
-            VALUES (?, ?, ?)
-        ");
+        $cek = $pdo->prepare('SELECT COUNT(*) FROM kategori_infaq WHERE nama_kategori = ? AND jenis = ?');
+        $cek->execute([$nama, $jenis]);
 
-        $stmt->execute([$nama, $jenis, $keterangan]);
+        if ((int) $cek->fetchColumn() > 0) {
+            $pesan = 'Kategori dengan nama dan jenis tersebut sudah ada.';
+        } else {
+            $stmt = $pdo->prepare("
+                INSERT INTO kategori_infaq (nama_kategori, jenis, keterangan)
+                VALUES (?, ?, ?)
+            ");
+            $stmt->execute([$nama, $jenis, $keterangan]);
 
-        header('Location: kategori.php');
-        exit;
+            header('Location: kategori.php');
+            exit;
+        }
     }
 }
 ?>

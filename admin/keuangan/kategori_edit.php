@@ -42,33 +42,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         !in_array($jenis, ['pemasukan', 'pengeluaran'], true)
     ) {
         $pesan = 'Nama dan jenis kategori wajib diisi.';
+    } elseif (strlen($nama) > 100) {
+        $pesan = 'Nama kategori maksimal 100 karakter.';
     } else {
+        $cekDuplikat = $pdo->prepare('SELECT COUNT(*) FROM kategori_infaq WHERE nama_kategori = ? AND jenis = ? AND id <> ?');
+        $cekDuplikat->execute([$nama, $jenis, $id]);
 
-        $stmt = $pdo->prepare("
-            SELECT COUNT(*)
-            FROM transaksi_keuangan
-            WHERE kategori_id = ?
-        ");
-        $stmt->execute([$id]);
-
-        $jumlahTransaksi = (int) $stmt->fetchColumn();
-
-        if ($jumlahTransaksi > 0 && $jenis !== $kategori['jenis']) {
-
-            $pesan = 'Jenis kategori tidak bisa diubah karena sudah digunakan transaksi.';
-
+        if ((int) $cekDuplikat->fetchColumn() > 0) {
+            $pesan = 'Kategori dengan nama dan jenis tersebut sudah ada.';
         } else {
+            $stmt = $pdo->prepare('SELECT COUNT(*) FROM transaksi_keuangan WHERE kategori_id = ?');
+            $stmt->execute([$id]);
+            $jumlahTransaksi = (int) $stmt->fetchColumn();
 
-            $stmt = $pdo->prepare("
-                UPDATE kategori_infaq
-                SET nama_kategori = ?, jenis = ?, keterangan = ?
-                WHERE id = ?
-            ");
+            if ($jumlahTransaksi > 0 && $jenis !== $kategori['jenis']) {
+                $pesan = 'Jenis kategori tidak bisa diubah karena sudah digunakan transaksi.';
+            } else {
+                $stmt = $pdo->prepare("
+                    UPDATE kategori_infaq
+                    SET nama_kategori = ?, jenis = ?, keterangan = ?
+                    WHERE id = ?
+                ");
+                $stmt->execute([$nama, $jenis, $keterangan, $id]);
 
-            $stmt->execute([$nama, $jenis, $keterangan, $id]);
-
-            header('Location: kategori.php');
-            exit;
+                header('Location: kategori.php');
+                exit;
+            }
         }
     }
 }
