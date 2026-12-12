@@ -82,11 +82,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input id="username" type="text" name="username" autocomplete="username" required autofocus>
 
             <label for="password">Password</label>
-            <input id="password" type="password" name="password" autocomplete="current-password" required>
+            <div class="password-field">
+                <input id="password" type="password" name="password" autocomplete="current-password" required>
+                <button type="button" class="password-toggle" id="togglePassword"
+                    aria-label="Tampilkan password" aria-pressed="false">Lihat</button>
+            </div>
 
             <button type="submit" class="btn btn-primary">Masuk</button>
         </form>
         <a class="login-back" href="../../index.php">&larr; Kembali ke halaman utama</a>
     </main>
+    <script>
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+
+        togglePassword.addEventListener('click', function () {
+            const isHidden = passwordInput.type === 'password';
+            passwordInput.type = isHidden ? 'text' : 'password';
+            togglePassword.textContent = isHidden ? 'Sembunyikan' : 'Lihat';
+            togglePassword.setAttribute('aria-label', isHidden ? 'Sembunyikan password' : 'Tampilkan password');
+            togglePassword.setAttribute('aria-pressed', String(isHidden));
+        });
+    </script>
 </body>
 </html>
