@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/../config/auth.php';
@@ -11,10 +10,12 @@ $user = $_SESSION['user'];
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <title>Dashboard SIMAS</title>
 </head>
+
 <body>
 
     <h1>Dashboard SIMAS</h1>
@@ -49,6 +50,8 @@ $user = $_SESSION['user'];
         <a href="kegiatan/index.php">Manajemen Kegiatan</a>
         <br>
         <a href="jadwal/index.php">Manajemen Jadwal</a>
+        <a href="profil/index.php">Profil Masjid</a>
+        <a href="jadwal-sholat/index.php">Jadwal Sholat</a>
 
     <?php endif; ?>
 
@@ -57,4 +60,5 @@ $user = $_SESSION['user'];
     <a href="auth/logout.php">Logout</a>
 
 </body>
+
 </html>
