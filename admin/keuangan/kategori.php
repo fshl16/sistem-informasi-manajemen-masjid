@@ -20,6 +20,7 @@ $kategori = $pdo->query("
 <head>
     <meta charset="UTF-8">
     <title>Kategori Infaq</title>
+    <link rel="stylesheet" href="/sistem-informasi-manajemen-masjid/assets/css/admin.css">
 </head>
 
 <body>

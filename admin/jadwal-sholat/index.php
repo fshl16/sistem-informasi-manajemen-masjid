@@ -45,6 +45,7 @@ $jadwal = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jadwal Sholat - SIMAS</title>
+    <link rel="stylesheet" href="/sistem-informasi-manajemen-masjid/assets/css/admin.css">
 </head>
 <body>
 

@@ -70,6 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <title>Tambah Jadwal Sholat</title>
+    <link rel="stylesheet" href="/sistem-informasi-manajemen-masjid/assets/css/admin.css">
 </head>
 <body>
 
