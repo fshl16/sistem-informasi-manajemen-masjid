@@ -39,6 +39,8 @@ foreach ($ringkasanKeuangan as $item) {
 $saldo = $totalPemasukan - $totalPengeluaran;
 
 $namaMasjid = $profil['nama_masjid'] ?? 'Masjid';
+$totalKegiatanPublik = (int) $pdo->query("SELECT COUNT(*) FROM kegiatan WHERE status = 'publikasi'")->fetchColumn();
+$totalPetugasTerjadwal = (int) $pdo->query("SELECT COUNT(*) FROM jadwal_petugas WHERE tanggal >= CURDATE()")->fetchColumn();
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -57,19 +59,46 @@ $namaMasjid = $profil['nama_masjid'] ?? 'Masjid';
     <section class="hero" id="beranda">
         <div class="container hero-content">
             <div class="hero-text">
-                <span class="eyebrow">SELAMAT DATANG DI PORTAL MASJID</span>
-                <h1><?= e($namaMasjid); ?><br><span>Memakmurkan Masjid, Membangun Umat.</span></h1>
-                <p>Temukan informasi jadwal ibadah, agenda kegiatan, petugas masjid, dan laporan keuangan yang telah diverifikasi.</p>
+                <span class="eyebrow">PUSAT IBADAH • PENDIDIKAN • PEMBERDAYAAN UMAT</span>
+                <h1><?= e($namaMasjid); ?><br><span>Menebar Cahaya, Merajut Ukhuwah.</span></h1>
+                <p>Selamat datang di pusat informasi masjid. Temukan layanan jamaah, jadwal ibadah, kegiatan keislaman, serta informasi pengelolaan masjid secara terbuka dan mudah diakses.</p>
                 <div class="hero-buttons">
-                    <a href="#jadwal" class="btn btn-primary">Lihat Jadwal Salat</a>
-                    <a href="#profil" class="btn btn-outline">Tentang Masjid</a>
+                    <a href="#layanan" class="btn btn-primary">Jelajahi Layanan</a>
+                    <a href="pages/profil.php" class="btn btn-outline">Tentang Masjid</a>
                 </div>
             </div>
             <div class="hero-card">
                 <span class="moon-icon">☪</span>
-                <p class="hero-card-label">Portal Informasi</p>
-                <h2><?= e($namaMasjid); ?></h2>
+                <p class="hero-card-label">MENYINARI KEHIDUPAN UMAT</p>
+                <h2>Masjid sebagai pusat peradaban</h2>
                 <p><?= e($profil['alamat'] ?? 'Pusat ibadah, pendidikan, dan kegiatan umat.'); ?></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Ringkasan informasi masjid">
+        <div class="container stats-grid">
+            <div class="stat-item"><strong>5 Waktu</strong><span>Salat berjamaah setiap hari</span></div>
+            <div class="stat-item"><strong><?= $totalKegiatanPublik; ?></strong><span>Kegiatan dipublikasikan</span></div>
+            <div class="stat-item"><strong><?= $totalPetugasTerjadwal; ?></strong><span>Jadwal petugas mendatang</span></div>
+            <div class="stat-item"><strong>Terbuka</strong><span>Informasi keuangan terverifikasi</span></div>
+        </div>
+    </section>
+
+    <section class="section services-section" id="layanan">
+        <div class="container">
+            <div class="section-heading">
+                <span class="eyebrow">KEMUDAHAN UNTUK JAMAAH</span>
+                <h2>Layanan Masjid</h2>
+                <p>Akses informasi dan layanan utama masjid melalui satu portal.</p>
+            </div>
+            <div class="service-grid">
+                <a class="service-card" href="pages/jadwal.php"><span>◷</span><h3>Jadwal Ibadah</h3><p>Informasi jadwal salat dan petugas ibadah.</p><b>Jelajahi layanan →</b></a>
+                <a class="service-card" href="pages/kegiatan.php"><span>▦</span><h3>Agenda & Kegiatan</h3><p>Temukan kajian, pengajian, dan agenda masjid.</p><b>Lihat agenda →</b></a>
+                <a class="service-card" href="pages/donasi.php"><span>♡</span><h3>Infaq & Sedekah</h3><p>Informasi partisipasi dan dukungan untuk masjid.</p><b>Pelajari lebih lanjut →</b></a>
+                <a class="service-card" href="pages/keuangan.php"><span>▤</span><h3>Transparansi Keuangan</h3><p>Lihat ringkasan pemasukan dan pengeluaran terverifikasi.</p><b>Lihat laporan →</b></a>
+                <a class="service-card" href="pages/profil.php"><span>⌂</span><h3>Profil Masjid</h3><p>Kenali sejarah, identitas, dan informasi masjid.</p><b>Baca profil →</b></a>
+                <a class="service-card" href="pages/kegiatan.php"><span>✦</span><h3>Informasi Jamaah</h3><p>Ikuti informasi dan pengumuman terbaru dari pengurus.</p><b>Lihat informasi →</b></a>
             </div>
         </div>
     </section>
@@ -150,8 +179,12 @@ $namaMasjid = $profil['nama_masjid'] ?? 'Masjid';
             <?php if ($kegiatan): ?>
                 <div class="content-grid">
                     <?php foreach ($kegiatan as $item): ?>
-                        <article class="info-card">
-                            <span class="card-icon">📖</span>
+                        <article class="info-card event-card">
+                            <?php if (!empty($item['gambar'])): ?>
+                                <img class="event-cover" src="assets/uploads/<?= e($item['gambar']); ?>" alt="<?= e($item['judul']); ?>" loading="lazy">
+                            <?php else: ?>
+                                <span class="card-icon">📖</span>
+                            <?php endif; ?>
                             <h3><?= e($item['judul']); ?></h3>
                             <p><?= nl2br(e($item['deskripsi'] ?: 'Informasi kegiatan masjid.')); ?></p>
                             <p class="card-meta"><strong>Tanggal:</strong> <?= e(tanggalIndonesia($item['tanggal'])); ?></p>
@@ -199,8 +232,8 @@ $namaMasjid = $profil['nama_masjid'] ?? 'Masjid';
         <div class="container">
             <div class="section-heading">
                 <span class="eyebrow">INFORMASI</span>
-                <h2>Berita dan Pengumuman</h2>
-                <p>Untuk sementara, informasi terbaru masjid dapat dilihat melalui bagian kegiatan dan jadwal di halaman ini.</p>
+                <h2>Kabar & Informasi Masjid</h2>
+                <p>Ikuti kabar kegiatan, jadwal petugas, dan laporan pengelolaan masjid dari portal resmi ini.</p>
                 <p><a class="section-action" href="pages/kegiatan.php">Lihat informasi kegiatan dan pengumuman</a></p>
             </div>
             <div class="content-grid">
