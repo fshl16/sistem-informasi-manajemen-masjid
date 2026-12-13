@@ -246,6 +246,21 @@ body {
     font-size: 14px;
 }
 
+/* Tautan aksi pada setiap bagian, mengikuti gaya tautan Jadwal Salat. */
+.section-action {
+    color: #172fba;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.section-action:hover,
+.section-action:focus-visible {
+    color: var(--blue-dark);
+}
+
 /* PRAYER */
 
 .prayer-grid {

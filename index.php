@@ -80,7 +80,7 @@ $namaMasjid = $profil['nama_masjid'] ?? 'Masjid';
                 <span class="eyebrow">MENGENAL MASJID</span>
                 <h2><?= e($namaMasjid); ?></h2>
                 <p><?= nl2br(e($profil['deskripsi'] ?? 'Masjid menjadi pusat ibadah, pendidikan, kegiatan sosial, dan kebersamaan umat.')); ?></p>
-                <p><a class="btn btn-primary" href="pages/profil.php">Lihat Profil Lengkap</a></p>
+                <p><a class="section-action" href="pages/profil.php">Lihat profil lengkap</a></p>
             </div>
             <div class="public-info">
                 <p><strong>Alamat:</strong> <?= e($profil['alamat'] ?? 'Belum diisi pengelola'); ?></p>
@@ -96,7 +96,7 @@ $namaMasjid = $profil['nama_masjid'] ?? 'Masjid';
                 <span class="eyebrow">WAKTU IBADAH</span>
                 <h2>Jadwal Salat</h2>
                 <p><?= $jadwalSholat ? 'Jadwal tanggal ' . e(tanggalIndonesia($jadwalSholat['tanggal'])) : 'Jadwal salat belum tersedia. Silakan hubungi pengelola masjid.'; ?></p>
-                <p><a href="pages/jadwal.php">Lihat jadwal lengkap dan petugas ibadah</a></p>
+                <p><a class="section-action" href="pages/jadwal.php">Lihat jadwal lengkap dan petugas ibadah</a></p>
             </div>
             <?php if ($jadwalSholat): ?>
                 <div class="prayer-grid">
@@ -116,6 +116,7 @@ $namaMasjid = $profil['nama_masjid'] ?? 'Masjid';
                 <span class="eyebrow">PETUGAS IBADAH</span>
                 <h2>Jadwal Imam, Khatib, dan Muadzin</h2>
                 <p>Jadwal petugas yang telah dimasukkan oleh pengurus masjid.</p>
+                <p><a class="section-action" href="pages/jadwal.php">Lihat jadwal petugas ibadah</a></p>
             </div>
             <?php if ($jadwalPetugas): ?>
                 <div class="table-wrap"><table class="public-table">
@@ -144,7 +145,7 @@ $namaMasjid = $profil['nama_masjid'] ?? 'Masjid';
                 <span class="eyebrow">AGENDA MASJID</span>
                 <h2>Kegiatan Masjid</h2>
                 <p>Informasi kegiatan yang telah dipublikasikan oleh pengurus.</p>
-                <p><a href="pages/kegiatan.php">Lihat semua kegiatan</a></p>
+                <p><a class="section-action" href="pages/kegiatan.php">Lihat semua kegiatan</a></p>
             </div>
             <?php if ($kegiatan): ?>
                 <div class="content-grid">
@@ -171,7 +172,7 @@ $namaMasjid = $profil['nama_masjid'] ?? 'Masjid';
                 <span class="eyebrow">TRANSPARANSI</span>
                 <h2>Ringkasan Keuangan Masjid</h2>
                 <p>Ringkasan berikut hanya menghitung transaksi yang sudah diverifikasi bendahara/admin. Rincian pribadi tidak ditampilkan kepada publik.</p>
-                <p><a href="pages/keuangan.php">Lihat halaman transparansi keuangan</a></p>
+                <p><a class="section-action" href="pages/keuangan.php">Lihat laporan keuangan lengkap</a></p>
             </div>
             <div class="finance-grid">
                 <div class="finance-card"><span>Total Pemasukan Terverifikasi</span><strong><?= e(rupiah($totalPemasukan)); ?></strong></div>
@@ -187,7 +188,7 @@ $namaMasjid = $profil['nama_masjid'] ?? 'Masjid';
                 <span class="eyebrow">BERBAGI KEBAIKAN</span>
                 <h2>Infaq dan Sedekah</h2>
                 <p>Untuk informasi penyaluran infaq dan sedekah, silakan menghubungi pengurus masjid secara langsung.</p>
-                <p><a href="pages/donasi.php">Informasi infaq dan sedekah</a></p>
+                <p><a class="section-action" href="pages/donasi.php">Lihat informasi infaq dan sedekah</a></p>
                 <?php if (!empty($profil['telepon'])): ?><p><strong>Kontak:</strong> <?= e($profil['telepon']); ?></p><?php endif; ?>
             </div>
             <a href="#keuangan" class="btn btn-primary">Lihat Transparansi</a>
@@ -200,6 +201,7 @@ $namaMasjid = $profil['nama_masjid'] ?? 'Masjid';
                 <span class="eyebrow">INFORMASI</span>
                 <h2>Berita dan Pengumuman</h2>
                 <p>Untuk sementara, informasi terbaru masjid dapat dilihat melalui bagian kegiatan dan jadwal di halaman ini.</p>
+                <p><a class="section-action" href="pages/kegiatan.php">Lihat informasi kegiatan dan pengumuman</a></p>
             </div>
             <div class="content-grid">
                 <a class="info-card public-link-card" href="#kegiatan"><span class="card-icon">📅</span><h3>Agenda Kegiatan</h3><p>Lihat kegiatan masjid yang telah dipublikasikan.</p></a>
