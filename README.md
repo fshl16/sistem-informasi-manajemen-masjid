@@ -35,13 +35,10 @@ Aplikasi web untuk membantu pengelolaan informasi dan administrasi masjid. Proye
 1. Salin folder proyek ke `C:\xampp\htdocs\sistem-informasi-manajemen-masjid`.
 2. Jalankan Apache dan MySQL dari XAMPP Control Panel.
 3. Buka phpMyAdmin: `http://localhost/phpmyadmin`.
-4. Buat database bernama `db_simas` melalui phpMyAdmin, lalu pilih database tersebut.
-5. Pilih menu **Import**, lalu impor file `database/db_simas.sql` ke database yang sedang dipilih.
-6. Periksa `config/database.php`. Konfigurasi bawaan XAMPP adalah host `localhost`, database `db_simas`, username `root`, dan password kosong.
-7. Untuk hosting, isi nilai `DB_HOST`, `DB_NAME`, `DB_USER`, dan `DB_PASS` sesuai informasi database dari penyedia hosting. Jika hosting tidak menyediakan environment variable, ubah nilai default pada `config/database.php`.
-8. Pastikan folder `assets/uploads` dapat ditulisi oleh PHP/web server untuk menyimpan logo.
-
-> **Penting untuk hosting:** aplikasi ini menggunakan PHP dan MySQL/MariaDB, sehingga tidak dapat dijalankan sebagai situs statis atau hanya dengan membuka file PHP. Gunakan hosting yang mendukung PHP 8.0+ dan MySQL/MariaDB, aktifkan ekstensi `pdo_mysql` dan `fileinfo`, lalu unggah isi folder proyek ke `public_html` (atau subfolder yang diinginkan). Tidak perlu mengunggah folder `.git`.
+4. Pilih menu **Import**, lalu impor file `database/db_simas.sql`.
+5. Pastikan database `db_simas` berhasil dibuat.
+6. Periksa `config/database.php`. Konfigurasi bawaan XAMPP adalah host `localhost`, database `db_simas`, username `root`, dan password kosong. Sesuaikan jika konfigurasi MySQL berbeda.
+7. Pastikan folder `assets/uploads` dapat ditulisi oleh Apache untuk menyimpan logo.
 
 ## Membuat akun Admin pertama
 
@@ -108,7 +105,7 @@ Jika perintah PHP tidak ditemukan, gunakan path PHP XAMPP seperti contoh di atas
 
 ## Menjalankan aplikasi
 
-Buka `http://localhost/sistem-informasi-manajemen-masjid/` untuk halaman publik dan `http://localhost/sistem-informasi-manajemen-masjid/admin/auth/login.php` untuk login pengelola. Pada hosting, gunakan domain atau subfolder tempat folder proyek diunggah, misalnya `https://domain-anda.com/`.
+Buka `http://localhost/sistem-informasi-manajemen-masjid/` untuk halaman publik dan `http://localhost/sistem-informasi-manajemen-masjid/admin/auth/login.php` untuk login pengelola.
 
 ## Halaman Publik
 
