@@ -26,7 +26,7 @@ $pesan = $_GET['pesan'] ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Manajemen Jadwal - SIMAS</title>
-    <link rel="stylesheet" href="/sistem-informasi-manajemen-masjid/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars(getBaseUrl(), ENT_QUOTES, 'UTF-8'); ?>/assets/css/admin.css">
 </head>
 <body>
 
