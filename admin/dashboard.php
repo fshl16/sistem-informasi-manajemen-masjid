@@ -41,8 +41,7 @@ $roleLabel = ['admin'=>'Administrator','bendahara'=>'Bendahara','pengurus'=>'Pen
     <div class="admin-user">Masuk sebagai <strong><?= htmlspecialchars($user['nama'], ENT_QUOTES, 'UTF-8') ?></strong> · <?= htmlspecialchars($roleLabel, ENT_QUOTES, 'UTF-8') ?> <a class="admin-logout" href="auth/logout.php">Keluar ↗</a></div>
 </header>
 <main>
-    <h1>Dashboard</h1>
-    <p class="admin-welcome">Assalamu’alaikum, <strong><?= htmlspecialchars($user['nama'], ENT_QUOTES, 'UTF-8') ?></strong>. Selamat datang di pusat pengelolaan masjid.</p>
+    <section class="admin-hero"><div><span class="admin-hero-kicker">PUSAT KENDALI SIMAS</span><h1>Dashboard Pengelola</h1><p>Assalamu’alaikum, <strong><?= htmlspecialchars($user['nama'], ENT_QUOTES, 'UTF-8') ?></strong>. Kelola informasi dan pelayanan masjid dengan lebih mudah.</p></div><span class="admin-hero-mark">☪</span></section>
     <section class="admin-grid" aria-label="Ringkasan data">
         <article class="admin-stat"><span>Total Kegiatan</span><strong><?= number_format($totalKegiatan, 0, ',', '.') ?></strong></article>
         <article class="admin-stat"><span>Total Petugas Masjid</span><strong><?= number_format($totalPetugas, 0, ',', '.') ?></strong></article>
