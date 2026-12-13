@@ -246,19 +246,45 @@ body {
     font-size: 14px;
 }
 
-/* Tautan aksi pada setiap bagian, mengikuti gaya tautan Jadwal Salat. */
+/* Tombol aksi pada setiap bagian: biru, sudut membulat, dan teks putih. */
 .section-action {
-    color: #172fba;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    padding: 16px 24px;
+    border: 0;
+    border-radius: 12px;
+    background: #0875b9;
+    color: #ffffff;
+    text-decoration: none;
+    text-align: center;
     font-size: 16px;
-    font-weight: 500;
-    transition: color 0.2s ease;
+    line-height: 1.35;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(8, 117, 185, 0.16);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.section-action:hover,
+.section-action:hover {
+    background: #05649f;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(8, 117, 185, 0.22);
+}
+
 .section-action:focus-visible {
-    color: var(--blue-dark);
+    outline: 3px solid rgba(8, 117, 185, 0.3);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .section-action {
+        width: 100%;
+        min-height: 56px;
+        padding: 14px 18px;
+    }
 }
 
 /* PRAYER */
