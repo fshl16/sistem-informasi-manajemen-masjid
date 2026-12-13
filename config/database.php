@@ -1,6 +1,9 @@
 
 <?php
 
+// Samakan zona waktu seluruh aplikasi dengan waktu Indonesia Barat (WIB).
+date_default_timezone_set('Asia/Jakarta');
+
 
 $host = "localhost";
 $dbname = "db_simas";
