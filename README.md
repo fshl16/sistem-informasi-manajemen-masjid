@@ -136,3 +136,6 @@ Pada skema database saat ini belum tersedia tabel dan modul pengelolaan berita, 
 - Penambahan atau pengeditan manual tetap tersedia sebagai cadangan.
 
 Sumber API dan dokumentasi: https://api.myquran.com/v3/doc
+
+
+Pembaruan 14 Desember 2026: header navigasi diperbarui dan URL CSS/JavaScript diberi versi cache agar browser memuat aset terbaru. Jika tampilan belum berubah, lakukan hard refresh dengan Ctrl+F5.

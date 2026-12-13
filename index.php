@@ -49,7 +49,7 @@ $totalPetugasTerjadwal = (int) $pdo->query("SELECT COUNT(*) FROM jadwal_petugas 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($namaMasjid); ?> - Sistem Informasi Manajemen Masjid</title>
     <meta name="description" content="Portal informasi jadwal ibadah, kegiatan, petugas, dan transparansi keuangan masjid.">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261214-glass-final">
 </head>
 <body>
 
@@ -246,6 +246,6 @@ $totalPetugasTerjadwal = (int) $pdo->query("SELECT COUNT(*) FROM jadwal_petugas 
 </main>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>
-<script src="assets/js/script.js"></script>
+<script src="assets/js/script.js?v=20261214-3"></script>
 </body>
 </html>

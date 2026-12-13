@@ -25,7 +25,7 @@ $kegiatanTerpilih = $eventsByDate[$selected] ?? [];
 $namaBulan = [1=>'Januari',2=>'Februari',3=>'Maret',4=>'April',5=>'Mei',6=>'Juni',7=>'Juli',8=>'Agustus',9=>'September',10=>'Oktober',11=>'November',12=>'Desember'];
 $namaHari = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
 ?>
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kalender & Kegiatan Masjid - SIMAS</title><link rel="stylesheet" href="../assets/css/style.css"></head><body>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kalender & Kegiatan Masjid - SIMAS</title><link rel="stylesheet" href="../assets/css/style.css?v=20261214-glass-final"></head><body>
 <?php include __DIR__ . '/../includes/navbar.php'; ?>
 <main class="section agenda-page"><div class="container">
     <div class="section-heading"><span class="eyebrow">KALENDER ISLAMI</span><h2>Kalender & Kegiatan Masjid</h2><p>Temukan jadwal kajian, pengajian, kegiatan sosial, dan agenda ibadah masjid.</p></div>
@@ -49,4 +49,4 @@ $namaHari = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
     <div class="section-heading agenda-list-heading"><span class="eyebrow">JADWAL TERPUBLIKASI</span><h2>Seluruh Kegiatan Bulan Ini</h2></div>
     <?php if ($kegiatanBulan): ?><div class="content-grid"><?php foreach ($kegiatanBulan as $item): ?><article class="info-card"><span class="card-icon">📖</span><h3><?= e($item['judul']); ?></h3><p><?= nl2br(e($item['deskripsi'] ?: 'Informasi kegiatan masjid.')); ?></p><p class="card-meta"><strong>Tanggal:</strong> <?= e(tanggalIndonesia($item['tanggal'])); ?></p><p class="card-meta"><strong>Waktu:</strong> <?= e($item['waktu'] ? substr($item['waktu'],0,5) : '-'); ?></p><p class="card-meta"><strong>Lokasi:</strong> <?= e($item['lokasi'] ?: '-'); ?></p></article><?php endforeach; ?></div><?php else: ?><p class="empty-state">Belum ada kegiatan yang dipublikasikan pada bulan ini.</p><?php endif; ?>
 </div></main>
-<?php include __DIR__ . '/../includes/footer.php'; ?><script src="../assets/js/script.js"></script></body></html>
+<?php include __DIR__ . '/../includes/footer.php'; ?><script src="../assets/js/script.js?v=20261214-3"></script></body></html>

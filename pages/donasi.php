@@ -14,7 +14,7 @@ $hasQris = is_file($qrisPath);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Infaq dan Sedekah - <?= e($nama); ?></title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css?v=20261214-glass-final">
 </head>
 <body>
 <?php include __DIR__ . '/../includes/navbar.php'; ?>
@@ -69,6 +69,6 @@ $hasQris = is_file($qrisPath);
     </div>
 </main>
 <?php include __DIR__ . '/../includes/footer.php'; ?>
-<script src="../assets/js/script.js"></script>
+<script src="../assets/js/script.js?v=20261214-3"></script>
 </body>
 </html>
