@@ -1,24 +1,20 @@
+<?php $baseUrl = basePublicUrl(); ?>
 <header class="site-header">
     <div class="container navbar">
-        <a href="index.php" class="brand">
+        <a href="<?= e($baseUrl); ?>/index.php" class="brand">
             <span class="brand-icon">☪</span>
-            <span>
-                <strong>SIMAS</strong>
-                <small>Manajemen Masjid</small>
-            </span>
+            <span><strong>SIMAS</strong><small>Manajemen Masjid</small></span>
         </a>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi">
-            ☰
-        </button>
-
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
         <nav class="nav-menu" id="navMenu">
-            <a href="#beranda">Beranda</a>
-            <a href="#profil">Profil</a>
-            <a href="#jadwal">Jadwal Salat</a>
-            <a href="#kegiatan">Kegiatan</a>
-            <a href="#donasi">Infaq & Sedekah</a>
-            <a href="#berita">Berita</a>
+            <a href="<?= e($baseUrl); ?>/index.php#beranda">Beranda</a>
+            <a href="<?= e($baseUrl); ?>/pages/profil.php">Profil</a>
+            <a href="<?= e($baseUrl); ?>/pages/jadwal.php">Jadwal Salat</a>
+            <a href="<?= e($baseUrl); ?>/index.php#petugas">Jadwal Petugas</a>
+            <a href="<?= e($baseUrl); ?>/pages/kegiatan.php">Kegiatan</a>
+            <a href="<?= e($baseUrl); ?>/pages/keuangan.php">Keuangan</a>
+            <a href="<?= e($baseUrl); ?>/pages/donasi.php">Infaq &amp; Sedekah</a>
+            <a href="<?= e($baseUrl); ?>/admin/auth/login.php" class="nav-login">Login Pengelola</a>
         </nav>
     </div>
 </header>
