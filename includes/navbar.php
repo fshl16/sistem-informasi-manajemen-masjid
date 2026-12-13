@@ -11,7 +11,7 @@
             <a href="<?= e($baseUrl); ?>/pages/profil.php">Profil</a>
             <a href="<?= e($baseUrl); ?>/pages/jadwal.php">Jadwal Salat</a>
             <a href="<?= e($baseUrl); ?>/index.php#petugas">Jadwal Petugas</a>
-            <a href="<?= e($baseUrl); ?>/pages/kegiatan.php">Kegiatan</a>
+            <a href="<?= e($baseUrl); ?>/pages/kegiatan.php">Kalender &amp; Kegiatan</a>
             <a href="<?= e($baseUrl); ?>/pages/keuangan.php">Keuangan</a>
             <a href="<?= e($baseUrl); ?>/pages/donasi.php">Infaq &amp; Sedekah</a>
             <a href="<?= e($baseUrl); ?>/admin/auth/login.php" class="nav-login">Login Pengelola</a>
